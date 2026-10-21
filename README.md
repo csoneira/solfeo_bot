@@ -1,16 +1,18 @@
-# Solfeo Bot — Local & Telegram
+# Solfege Trainer — Local & Telegram
 
 ## Overview
 
-Solfeo Bot is a single-file solfège practice tool that can run in local mode (default) or as a Telegram bot (`--telegram`). It shows randomly selected staff notes, lets players answer using solfège or letter names, and keeps per-user settings so each student can choose language and notation preferences.
+Solfege Trainer is a solfège note-reading practice application that can run locally (default) or through a Telegram bot frontend (`--telegram`). It shows randomly selected staff notes in treble and bass clefs, lets players answer using solfège or letter names, and keeps per-user settings so each student can choose language and notation preferences.
 
 ## Feature snapshot
 
-- One script (`solfeo_bot.py`) for both environments.
+- One script (`solfege_trainer.py`) for both local and Telegram use.
+- Random note-reading exercises in treble and bass clefs, including ledger lines.
 - `/help` and `/start` present three clear entry points: **play**, **historial**, **settings**.
+- Free-practice and timed-session modes.
 - Per-user settings saved under `SESSIONS/SETTINGS/` (`<username>.lang`, `<username>.system`). First-time users are prompted for language (ES/EN) and notation system (letter/solfege); `/settings` can change them later.
 - Timed sessions stored as CSV files under `SESSIONS/SAVED_GAMES/<username>/session_YYYYMMDD_HHMMSS.csv`.
-- Analytics helpers: `/old_games [n]`, `/tiempos [n]`, `/aciertos [n]`.
+- Performance analytics: `/old_games [n]`, `/tiempos [n]`, `/aciertos [n]`.
 - Local mode mirrors Telegram commands (slash optional) and displays matplotlib figures inline while keeping the console in focus.
 - Automatic migration from legacy lowercase `sessions/` directories into the uppercase `SESSIONS/` layout.
 
@@ -33,7 +35,7 @@ pip install -r requirements.txt
 
 ## Configuration
 
-1. **Telegram token** — store your bot token in `telegram_token.txt`. The file is ignored by git. If it is missing, the script creates a template the first time you start with `--telegram`.
+1. **Telegram token** — store your bot token in `telegram_token.txt`. The file is ignored by git. If it is missing, the application creates a template the first time you start with `--telegram`.
 2. **Per-user settings** — every user (Telegram username or `local_<os_user>`) gets:
    - `SESSIONS/SETTINGS/<user>.lang` → `es` or `en`.
    - `SESSIONS/SETTINGS/<user>.system` → `letter` or `solfege`.
@@ -44,7 +46,7 @@ pip install -r requirements.txt
 ### Local mode (default)
 
 ```powershell
-python .\solfeo_bot.py
+python .\solfege_trainer.py
 ```
 
 - Start by typing `play`, `historial`, or `settings`.
@@ -54,10 +56,10 @@ python .\solfeo_bot.py
 - `free` and `time` immediately show notes; `stop` saves timed results.
 - `q`, `quit`, or `exit` leaves the program.
 
-### Telegram bot
+### Telegram frontend
 
 ```powershell
-python .\solfeo_bot.py --telegram
+python .\solfege_trainer.py --telegram
 ```
 
 All commands accept the slash prefix; `/help` or `/start` re-display the three-option landing menu.
@@ -83,8 +85,8 @@ Plots are rendered as temporary PNG files displayed through matplotlib.
 
 ## Project layout
 
-```
-solfeo_bot.py          # main application
+```text
+solfege_trainer.py     # main application
 README.md
 requirements.txt
 SESSIONS/
@@ -98,12 +100,10 @@ to_do.md               # development backlog
 
 ## Development notes
 
-- Quick syntax check: `python -m py_compile solfeo_bot.py`.
+- Quick syntax check: `python -m py_compile solfege_trainer.py`.
 - The roadmap lives in `to_do.md` (localization, consolidated JSON configs, inline keyboards, automated tests, diagnostics improvements, etc.).
-- Contributions are welcome — open an issue or PR if you want to extend the bot.
+- Contributions are welcome — open an issue or PR if you want to extend the trainer.
 
 ## License
 
 MIT — see `LICENSE`.
-
-
